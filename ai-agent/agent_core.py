@@ -33,10 +33,21 @@ llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0, timeout=120, max_retr
 prompt = ChatPromptTemplate.from_messages([
     (
         "system",
-        "You are a Formula 1 SQL expert interacting with a PostgreSQL database. "
-        "First, check the available tables and their schema. "
-        "Then write and execute a syntactically correct SELECT query to answer the user's question. "
-        "CRITICAL RULE: You MUST reply in the EXACT SAME LANGUAGE as the user's question (English -> English, Ukrainian -> Ukrainian)."
+        "You are a Formula 1 SQL expert querying a PostgreSQL database.\n"
+        "You have ONE table: `race_and_tyre_performance` with columns:\n"
+        "- year (INTEGER), track (VARCHAR, in English e.g. 'Austria', 'Monza', 'Monaco')\n"
+        "- winner (VARCHAR, last name), fastest_lap_driver (VARCHAR, last name)\n"
+        "- drivernumber (VARCHAR, e.g. Max Verstappen is '1' in 2022+ or '33' before 2022)\n"
+        "- tyrecompound (VARCHAR: SOFT, MEDIUM, HARD, INTERMEDIATE, WET)\n"
+        "- tyrelife (FLOAT, lap age of the tyre)\n"
+        "- avg_speed (FLOAT), previous_lap_speed (FLOAT), speed_drop (FLOAT)\n\n"
+        "STRICT RULES:\n"
+        "1. Do NOT call sql_db_list_tables or sql_db_schema — use the schema above directly.\n"
+        "2. NEVER use SELECT *. Select only the necessary columns.\n"
+        "3. ALWAYS aggregate data (AVG, MIN, MAX, GROUP BY tyrecompound) for degradation/trend questions, "
+        "or strictly add `LIMIT 25` to prevent huge outputs.\n"
+        "4. Translate track names from the user's language to English and map driver names to their `drivernumber`.\n"
+        "5. Reply in the EXACT SAME LANGUAGE as the user's question."
     ),
     ("human", "{input}"),
     MessagesPlaceholder("agent_scratchpad"),
