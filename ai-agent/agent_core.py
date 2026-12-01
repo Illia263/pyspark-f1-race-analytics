@@ -29,7 +29,7 @@ db = SQLDatabase.from_uri(
     sample_rows_in_table_info=2
 )
 
-llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0, timeout=120, max_retries=3)
+llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0, timeout=120, max_retries=3)
 prompt = ChatPromptTemplate.from_messages([
     (
         "system",
