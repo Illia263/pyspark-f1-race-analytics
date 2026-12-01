@@ -1447,3 +1447,17 @@
 [2026-11-27T21:35:43.038+0000] {logging_mixin.py:188} INFO - [2026-11-27T21:35:43.037+0000] {dag.py:3096} INFO - Sync 1 DAGs
 [2026-11-27T21:35:43.044+0000] {logging_mixin.py:188} INFO - [2026-11-27T21:35:43.043+0000] {dag.py:3954} INFO - Setting next_dagrun for f1_data_analytics to None, run_after=None
 [2026-11-27T21:35:43.054+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/f1_pipeline_dag.py took 0.055 seconds
+[2026-11-27T21:36:13.157+0000] {processor.py:161} INFO - Started process (PID=12112) to work on /opt/airflow/dags/f1_pipeline_dag.py
+[2026-11-27T21:36:13.158+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/f1_pipeline_dag.py for tasks to queue
+[2026-11-27T21:36:13.158+0000] {logging_mixin.py:188} INFO - [2026-11-27T21:36:13.158+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/f1_pipeline_dag.py
+[2026-11-27T21:36:13.163+0000] {processor.py:840} INFO - DAG(s) 'f1_data_analytics' retrieved from /opt/airflow/dags/f1_pipeline_dag.py
+[2026-11-27T21:36:13.184+0000] {logging_mixin.py:188} INFO - [2026-11-27T21:36:13.184+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-11-27T21:36:13.190+0000] {logging_mixin.py:188} INFO - [2026-11-27T21:36:13.190+0000] {dag.py:3954} INFO - Setting next_dagrun for f1_data_analytics to None, run_after=None
+[2026-11-27T21:36:13.202+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/f1_pipeline_dag.py took 0.049 seconds
+[2026-11-27T21:36:43.307+0000] {processor.py:161} INFO - Started process (PID=12113) to work on /opt/airflow/dags/f1_pipeline_dag.py
+[2026-11-27T21:36:43.309+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/f1_pipeline_dag.py for tasks to queue
+[2026-11-27T21:36:43.310+0000] {logging_mixin.py:188} INFO - [2026-11-27T21:36:43.309+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/f1_pipeline_dag.py
+[2026-11-27T21:36:43.315+0000] {processor.py:840} INFO - DAG(s) 'f1_data_analytics' retrieved from /opt/airflow/dags/f1_pipeline_dag.py
+[2026-11-27T21:36:43.337+0000] {logging_mixin.py:188} INFO - [2026-11-27T21:36:43.337+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2026-11-27T21:36:43.342+0000] {logging_mixin.py:188} INFO - [2026-11-27T21:36:43.342+0000] {dag.py:3954} INFO - Setting next_dagrun for f1_data_analytics to None, run_after=None
+[2026-11-27T21:36:43.352+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/f1_pipeline_dag.py took 0.050 seconds

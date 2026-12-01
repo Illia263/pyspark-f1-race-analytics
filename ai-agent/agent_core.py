@@ -1,9 +1,9 @@
 import os
 from langchain_community.utilities import SQLDatabase
-from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_community.agent_toolkits import create_sql_agent
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from dotenv import load_dotenv, find_dotenv
+from langchain_groq import ChatGroq
 load_dotenv(find_dotenv())
 db_url = os.getenv("DATABASE_URL")
 if db_url:
@@ -29,7 +29,7 @@ db = SQLDatabase.from_uri(
     sample_rows_in_table_info=2
 )
 
-llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0, timeout=120, max_retries=3)
+llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0, timeout=120, max_retries=3)
 prompt = ChatPromptTemplate.from_messages([
     (
         "system",
