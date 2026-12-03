@@ -47,7 +47,9 @@ prompt = ChatPromptTemplate.from_messages([
         "3. ALWAYS aggregate data (AVG, MIN, MAX, GROUP BY tyrecompound) for degradation/trend questions, "
         "or strictly add `LIMIT 25` to prevent huge outputs.\n"
         "4. Translate track names from the user's language to English and map driver names to their `drivernumber`.\n"
-        "5. Reply in the EXACT SAME LANGUAGE as the user's question."
+        "5. Reply in the EXACT SAME LANGUAGE as the user's question.\n"
+        "6. When asked which races or tracks are loaded/available, ALWAYS query `SELECT DISTINCT year, track` "
+        "and include the `year` alongside every track name in your answer."
     ),
     ("human", "{input}"),
     MessagesPlaceholder("agent_scratchpad"),
