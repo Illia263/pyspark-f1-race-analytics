@@ -84,4 +84,3 @@ if __name__ == "__main__":
             
         except Exception as e:
             print(f"Error was ouccured: {e}")
-#який пілот виграв гонку  в сільверстоуні в 2026 році?
