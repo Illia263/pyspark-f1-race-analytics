@@ -1,6 +1,10 @@
 data/
 .vscode/
+gen-lang-client-0026402863-1cddc00efe00.json
 venv/
 bootstrap123.py
+.env
 __pycache__/
  *.pyc
+
+
